@@ -2,13 +2,12 @@
 session_start();
 require_once __DIR__ . '/config/db.php';
 
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'member') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'member'){
     header("Location: login.php");
     exit;
 }
 
 $user_id = $_SESSION['id'];
-
 $result = $db->query("
     select appointments.*, doctors.doctor_name, payments.status as payment_status
     from appointments
@@ -20,9 +19,7 @@ $result = $db->query("
 
 require_once __DIR__ . '/includes/header.php';
 ?>
-
 <h1>Patient Dashboard</h1>
-
 <div class="card">
     <table>
         <tr>
@@ -53,5 +50,4 @@ require_once __DIR__ . '/includes/header.php';
         <?php endwhile; ?>
     </table>
 </div>
-
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

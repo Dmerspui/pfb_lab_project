@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/header.php';
-
 $result = $db->query("
     select doctors.*, specialties.specialty_name
     from doctors
@@ -10,10 +9,8 @@ $result = $db->query("
     limit 3
 ");
 ?>
-
 <h1>DocHelp - Doctor Appointment Booking</h1>
 <p>Meet some of our doctors!</p>
-
 <?php while ($row = $result->fetch_assoc()): ?>
     <div class="card">
         <h2><?= $row['doctor_name'] ?></h2>
@@ -24,5 +21,4 @@ $result = $db->query("
         <a href="/doctor_profile.php?id=<?= $row['id'] ?>" class="btn btn-primary">View Profile</a>
     </div>
 <?php endwhile; ?>
-
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

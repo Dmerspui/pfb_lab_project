@@ -1,39 +1,42 @@
 <?php
 session_start();
 require_once __DIR__ . '/config/db.php';
-
 $error = '';
-
-if (isset($_POST['login'])) {
+if(isset($_POST['login'])){
     $email    = trim($_POST['email']);
     $password = $_POST['password'];
 
-    if (empty($email)) {
+    if(empty($email)){
         $error = 'Email wajib diisi.';
-    } else if (empty($password)) {
+    }
+    else if(empty($password)){
         $error = 'Password wajib diisi.';
-    } else {
+    }
+    else{
         $result = $db->query("select * from users where email = '$email'");
 
-        if ($result->num_rows == 0) {
+        if($result->num_rows == 0){
             $error = 'Email atau password salah.';
-        } else {
+        }
+        else{
             $row = $result->fetch_assoc();
 
-            if (!password_verify($password, $row['password'])) {
+            if(!password_verify($password, $row['password'])){
                 $error = 'Email atau password salah.';
-            } else {
+            }
+            else{
                 $_SESSION['id']   = $row['id'];
                 $_SESSION['name'] = $row['name'];
                 $_SESSION['role'] = $row['role'];
 
-                if (isset($_POST['remember'])) {
+                if(isset($_POST['remember'])){
                     setcookie('user_id', $row['id'], time() + (60 * 60 * 24 * 7));
                 }
 
-                if ($row['role'] == 'admin') {
+                if($row['role'] == 'admin'){
                     header("Location: /admin/index.php");
-                } else {
+                }
+                else{
                     header("Location: /index.php");
                 }
                 exit;
@@ -41,12 +44,9 @@ if (isset($_POST['login'])) {
         }
     }
 }
-
 require_once __DIR__ . '/includes/header.php';
 ?>
-
 <h1>Login</h1>
-
 <div class="card">
     <form action="" method="POST">
         <label for="email">Email</label>
@@ -70,5 +70,4 @@ require_once __DIR__ . '/includes/header.php';
         <button type="submit" name="login" class="btn btn-primary">Login</button>
     </form>
 </div>
-
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

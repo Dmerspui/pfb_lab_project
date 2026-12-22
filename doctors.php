@@ -1,10 +1,8 @@
 <?php
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/header.php';
-
 $filterName = $_GET['name'] ?? '';
 $filterSpec = $_GET['specialty'] ?? '';
-
 $specialties = $db->query("select * from specialties");
 
 $result = $db->query("
@@ -13,9 +11,7 @@ $result = $db->query("
     join specialties on doctors.specialty_id = specialties.id
 ");
 ?>
-
 <h1>Doctor Listing</h1>
-
 <div class="card">
     <form action="" method="GET">
         <label for="name">Find Doctor Name</label>
@@ -35,16 +31,15 @@ $result = $db->query("
         <button type="submit" name="filter" class="btn btn-primary">Filter</button>
     </form>
 </div>
-
 <?php while ($row = $result->fetch_assoc()): ?>
     <?php
     $cocok = true;
 
-    if ($filterName != '' && !str_contains(strtolower($row['doctor_name']), strtolower($filterName))) {
+    if($filterName != '' && !str_contains(strtolower($row['doctor_name']), strtolower($filterName))){
         $cocok = false;
     }
 
-    if ($filterSpec != '' && $row['specialty_id'] != $filterSpec) {
+    if($filterSpec != '' && $row['specialty_id'] != $filterSpec){
         $cocok = false;
     }
     ?>
@@ -61,5 +56,4 @@ $result = $db->query("
         </div>
     <?php endif; ?>
 <?php endwhile; ?>
-
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

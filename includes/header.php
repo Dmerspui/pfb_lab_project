@@ -1,5 +1,5 @@
 <?php
-if (!isset($_SESSION)) {
+if(!isset($_SESSION)){
     session_start();
 }
 
@@ -48,5 +48,4 @@ $name = $_SESSION['name'] ?? '';
         <?php endif; ?>
     </div>
 </nav>
-
 <main class="container">

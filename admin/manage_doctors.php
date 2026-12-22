@@ -54,7 +54,6 @@ if(isset($_POST['save'])){
         $error = 'Service Fee harus berupa angka.';
     }
     else{
-        // cek unique nama dokter
         if($id == ''){
             $cek = $db->query("select * from doctors where doctor_name = '$doctor_name'");
         }
