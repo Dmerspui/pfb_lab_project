@@ -1,55 +1,54 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
     header("Location: /login.php");
     exit;
 }
 
 require_once __DIR__ . '/../config/db.php';
-
 $error = '';
 $edit_id = $_GET['edit_id'] ?? '';
 $edit_name = '';
 
-// Delete specialty
-if (isset($_GET['delete_id'])) {
+if(isset($_GET['delete_id'])){
     $delete_id = $_GET['delete_id'];
     $db->query("delete from specialties where id = $delete_id");
     header("Location: /admin/specialties.php");
     exit;
 }
 
-// Ambil data untuk mode edit
-if ($edit_id != '') {
+if($edit_id != ''){
     $editResult = $db->query("select * from specialties where id = $edit_id");
-    if ($editResult->num_rows > 0) {
+    if($editResult->num_rows > 0){
         $editRow = $editResult->fetch_assoc();
         $edit_name = $editRow['specialty_name'];
     }
 }
 
-// Create / Update
-if (isset($_POST['save'])) {
+if(isset($_POST['save'])){
     $specialty_name = trim($_POST['specialty_name']);
     $id = $_POST['id'] ?? '';
 
-    if (empty($specialty_name)) {
+    if(empty($specialty_name)){
         $error = 'Specialty Name wajib diisi.';
-    } else {
-        // Cek unique
-        if ($id == '') {
+    }
+    else{
+        if ($id == ''){
             $cek = $db->query("select * from specialties where specialty_name = '$specialty_name'");
-        } else {
+        }
+        else{
             $cek = $db->query("select * from specialties where specialty_name = '$specialty_name' and id != $id");
         }
 
-        if ($cek->num_rows > 0) {
+        if($cek->num_rows > 0){
             $error = 'Specialty Name sudah ada.';
-        } else {
-            if ($id == '') {
+        }
+        else{
+            if($id == ''){
                 $db->query("insert into specialties(specialty_name) values ('$specialty_name')");
-            } else {
+            }
+            else{
                 $db->query("update specialties set specialty_name = '$specialty_name' where id = $id");
             }
 
@@ -63,9 +62,7 @@ $result = $db->query("select * from specialties order by id asc");
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-
 <h1>Admin - Manage Specialties</h1>
-
 <div class="card">
     <form action="" method="POST">
         <label for="specialty_name">Specialty Name</label>
@@ -87,7 +84,6 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
     </form>
 </div>
-
 <div class="card">
     <table>
         <tr>
@@ -107,5 +103,4 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endwhile; ?>
     </table>
 </div>
-
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

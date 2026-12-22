@@ -1,13 +1,12 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
     header("Location: /login.php");
     exit;
 }
 
 require_once __DIR__ . '/../config/db.php';
-
 $result = $db->query("
     select doctors.*, specialties.specialty_name
     from doctors
@@ -16,9 +15,7 @@ $result = $db->query("
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-
 <h1>Admin - Doctor Listing</h1>
-
 <div class="card">
     <table>
         <tr>
@@ -41,5 +38,4 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endwhile; ?>
     </table>
 </div>
-
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

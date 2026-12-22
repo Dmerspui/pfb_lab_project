@@ -1,13 +1,12 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
     header("Location: /login.php");
     exit;
 }
 
 require_once __DIR__ . '/../config/db.php';
-
 $error = '';
 $success = '';
 
@@ -15,8 +14,7 @@ $edit_id = $_GET['edit_id'] ?? '';
 $edit_doctor = null;
 $edit_schedules = [];
 
-// Delete doctor
-if (isset($_GET['delete_id'])) {
+if(isset($_GET['delete_id'])){
     $delete_id = $_GET['delete_id'];
     $db->query("delete from doctors where id = $delete_id");
     header("Location: /admin/manage_doctors.php");
@@ -25,21 +23,19 @@ if (isset($_GET['delete_id'])) {
 
 $days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-// Ambil data untuk edit
-if ($edit_id != '') {
+if($edit_id != ''){
     $editResult = $db->query("select * from doctors where id = $edit_id");
-    if ($editResult->num_rows > 0) {
+    if($editResult->num_rows > 0){
         $edit_doctor = $editResult->fetch_assoc();
 
         $schedResult = $db->query("select * from schedules where doctor_id = $edit_id");
-        while ($s = $schedResult->fetch_assoc()) {
+        while($s = $schedResult->fetch_assoc()){
             $edit_schedules[$s['day_of_week']] = $s;
         }
     }
 }
 
-// Create / Update
-if (isset($_POST['save'])) {
+if(isset($_POST['save'])){
     $doctor_name = trim($_POST['doctor_name']);
     $specialty_id = $_POST['specialty_id'];
     $bio = trim($_POST['bio']);
@@ -48,38 +44,42 @@ if (isset($_POST['save'])) {
     $clinic_location = trim($_POST['clinic_location']);
     $id = $_POST['id'] ?? '';
 
-    if (empty($doctor_name)) {
+    if(empty($doctor_name)){
         $error = 'Doctor Name wajib diisi.';
-    } else if (empty($price_rate)) {
+    }
+    else if(empty($price_rate)){
         $error = 'Service Fee wajib diisi.';
-    } else if (!is_numeric($price_rate)) {
+    }
+    else if(!is_numeric($price_rate)){
         $error = 'Service Fee harus berupa angka.';
-    } else {
+    }
+    else{
         // cek unique nama dokter
-        if ($id == '') {
+        if($id == ''){
             $cek = $db->query("select * from doctors where doctor_name = '$doctor_name'");
-        } else {
+        }
+        else{
             $cek = $db->query("select * from doctors where doctor_name = '$doctor_name' and id != $id");
         }
 
-        if ($cek->num_rows > 0) {
+        if($cek->num_rows > 0){
             $error = 'Doctor Name sudah ada.';
-        } else {
-            if ($id == '') {
+        }
+        else{
+            if($id == ''){
                 $db->query("insert into doctors(doctor_name, specialty_id, bio, price_rate, rating, clinic_location)
                     values ('$doctor_name', $specialty_id, '$bio', $price_rate, $rating, '$clinic_location')");
                 $doctor_id = $db->insert_id;
-            } else {
+            }
+            else{
                 $db->query("update doctors set doctor_name = '$doctor_name', specialty_id = $specialty_id, bio = '$bio', price_rate = $price_rate, rating = $rating, clinic_location = '$clinic_location' where id = $id");
                 $doctor_id = $id;
 
-                // hapus jadwal lama sebelum insert ulang
                 $db->query("delete from schedules where doctor_id = $doctor_id");
             }
 
-            // insert jadwal yang dicentang
-            foreach ($days as $day) {
-                if (isset($_POST["checked_$day"])) {
+            foreach ($days as $day){
+                if(isset($_POST["checked_$day"])){
                     $start = $_POST["start_$day"];
                     $end = $_POST["end_$day"];
                     $db->query("insert into schedules(doctor_id, day_of_week, start_time, end_time)
@@ -93,7 +93,7 @@ if (isset($_POST['save'])) {
     }
 }
 
-if (isset($_GET['success'])) {
+if(isset($_GET['success'])){
     $success = 'Data dokter berhasil disimpan.';
 }
 
@@ -107,21 +107,17 @@ $result = $db->query("
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-
 <h1>Admin - Manage Doctors</h1>
-
 <?php if ($success != ''): ?>
     <div class="card">
         <p style="color: green;"><?= $success ?></p>
     </div>
 <?php endif; ?>
-
 <?php if ($error != ''): ?>
     <div class="card">
         <p style="color: red;"><?= $error ?></p>
     </div>
 <?php endif; ?>
-
 <div class="card">
     <form action="" method="POST">
         <label for="doctor_name">Doctor Name</label>
@@ -186,13 +182,11 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit" name="save" class="btn btn-primary">
             <?= ($edit_id != '') ? 'Update Doctor' : 'Add Doctor' ?>
         </button>
-
         <?php if ($edit_id != ''): ?>
             <a href="/admin/manage_doctors.php" class="btn btn-outline">Cancel</a>
         <?php endif; ?>
     </form>
 </div>
-
 <div class="card">
     <table>
         <tr>
@@ -220,5 +214,4 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endwhile; ?>
     </table>
 </div>
-
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

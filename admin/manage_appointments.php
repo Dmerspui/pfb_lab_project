@@ -1,31 +1,27 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
     header("Location: /login.php");
     exit;
 }
 
 require_once __DIR__ . '/../config/db.php';
-
 $error = '';
-
-// Update status
-if (isset($_POST['update'])) {
+if(isset($_POST['update'])){
     $id = $_POST['id'];
     $status = $_POST['status'];
 
-    if (!in_array($status, ['waiting', 'completed', 'canceled'])) {
+    if(!in_array($status, ['waiting', 'completed', 'canceled'])){
         $error = 'Status tidak valid.';
-    } else {
+    }
+    else{
         $db->query("update appointments set status = '$status' where id = $id");
         header("Location: /admin/manage_appointments.php");
         exit;
     }
 }
-
-// Delete appointment
-if (isset($_GET['delete_id'])) {
+if(isset($_GET['delete_id'])){
     $delete_id = $_GET['delete_id'];
     $db->query("delete from appointments where id = $delete_id");
     header("Location: /admin/manage_appointments.php");
@@ -42,15 +38,12 @@ $result = $db->query("
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-
 <h1>Admin - Appointment List</h1>
-
 <?php if ($error != ''): ?>
     <div class="card">
         <p style="color: red;"><?= $error ?></p>
     </div>
 <?php endif; ?>
-
 <div class="card">
     <table>
         <tr>
@@ -86,5 +79,4 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endwhile; ?>
     </table>
 </div>
-
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

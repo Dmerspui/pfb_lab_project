@@ -1,31 +1,29 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
     header("Location: /login.php");
     exit;
 }
 
 require_once __DIR__ . '/../config/db.php';
-
 $error = '';
 
-// Update status payment
-if (isset($_POST['update'])) {
+if(isset($_POST['update'])){
     $id = $_POST['id'];
     $status = $_POST['status'];
 
-    if (!in_array($status, ['pending', 'paid', 'rejected'])) {
+    if(!in_array($status, ['pending', 'paid', 'rejected'])){
         $error = 'Status tidak valid.';
-    } else {
+    }
+    else{
         $db->query("update payments set status = '$status' where id = $id");
         header("Location: /admin/manage_payments.php");
         exit;
     }
 }
 
-// Delete payment
-if (isset($_GET['delete_id'])) {
+if(isset($_GET['delete_id'])){
     $delete_id = $_GET['delete_id'];
     $db->query("delete from payments where id = $delete_id");
     header("Location: /admin/manage_payments.php");
@@ -43,15 +41,12 @@ $result = $db->query("
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-
 <h1>Admin - Manage Payments</h1>
-
 <?php if ($error != ''): ?>
     <div class="card">
         <p style="color: red;"><?= $error ?></p>
     </div>
 <?php endif; ?>
-
 <div class="card">
     <table>
         <tr>
@@ -93,5 +88,4 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endwhile; ?>
     </table>
 </div>
-
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
