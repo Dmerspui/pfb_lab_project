@@ -21,17 +21,20 @@ $name = $_SESSION['name'] ?? '';
     </div>
 
     <div class="nav-center">
-        <a href="/index.php">Home</a>
-        <a href="/doctors.php">Doctors</a>
-
-        <?php if ($role == 'member'): ?>
-            <a href="/booking.php">Book</a>
-            <a href="/dashboard.php">Dashboard</a>
-        <?php elseif ($role == 'admin'): ?>
+        <?php if ($role == 'admin'): ?>
+            <a href="/admin/index.php">Home</a>
+            <a href="/admin/doctors.php">Doctors</a>
             <a href="/admin/specialties.php">Specialty</a>
             <a href="/admin/manage_doctors.php">Manage Doctors</a>
             <a href="/admin/manage_appointments.php">Manage Appointments</a>
             <a href="/admin/manage_payments.php">Manage Payments</a>
+        <?php else: ?>
+            <a href="/index.php">Home</a>
+            <a href="/doctors.php">Doctors</a>
+            <?php if ($role == 'member'): ?>
+                <a href="/booking.php">Book</a>
+                <a href="/dashboard.php">Dashboard</a>
+            <?php endif; ?>
         <?php endif; ?>
     </div>
 
