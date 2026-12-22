@@ -4,9 +4,9 @@ Project PHP + MySQL untuk mata kuliah Programming for Business.
 
 ## Cara Run
 1. Nyalakan MySQL (XAMPP Control Panel)
-2. Import database: `mysql -u root < sql/dochelp.sql`
-3. Seed data: `php sql/seed.php`
-4. Jalankan server: `php -S localhost:8000`
+2. Import database: `C:\xampp\mysql\bin\mysql.exe -u root < sql\dochelp.sql`
+3. Seed data: `C:\xampp\php\php.exe sql\seed.php`
+4. Jalankan server: `C:\xampp\php\php.exe -S localhost:8000`
 5. Buka `http://localhost:8000`
 
 ## Akun Demo
