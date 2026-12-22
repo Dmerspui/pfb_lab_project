@@ -23,17 +23,19 @@ if (isset($_POST['login'])) {
             if (!password_verify($password, $row['password'])) {
                 $error = 'Email atau password salah.';
             } else {
-                // simpan data user ke session (dipakai di header.php)
                 $_SESSION['id']   = $row['id'];
                 $_SESSION['name'] = $row['name'];
                 $_SESSION['role'] = $row['role'];
 
-                // Remember me: simpan User ID ke cookie selama 1 minggu
                 if (isset($_POST['remember'])) {
                     setcookie('user_id', $row['id'], time() + (60 * 60 * 24 * 7));
                 }
 
-                header("Location: index.php");
+                if ($row['role'] == 'admin') {
+                    header("Location: /admin/index.php");
+                } else {
+                    header("Location: /index.php");
+                }
                 exit;
             }
         }
